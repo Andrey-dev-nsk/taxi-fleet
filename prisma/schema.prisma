@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CarStatus {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+}
+
+enum RentalStatus {
+  ACTIVE
+  COMPLETED
+  CANCELED
+}
+
+enum TransactionType {
+  RENT_CHARGE
+  PAYMENT
+  DEPOSIT_HOLD
+  DEPOSIT_REFUND
+  FINE
+}
+
+model Car {
+  id           Int       @id @default(autoincrement())
+  brand        String
+  model        String
+  year         Int
+  plateNumber  String    @unique
+  vin          String?   @unique
+  tariff       String    @default("Эконом")
+  dailyRate    Int
+  mileage      Int       @default(0)
+  status       CarStatus @default(AVAILABLE)
+  rentals      Rental[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Driver {
+  id            Int           @id @default(autoincrement())
+  fullName      String
+  phone         String        @unique
+  licenseNumber String        @unique
+  balance       Int           @default(0)
+  deposit       Int           @default(0)
+  isBlocked     Boolean       @default(false)
+  rentals       Rental[]
+  transactions  Transaction[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Rental {
+  id           Int           @id @default(autoincrement())
+  carId        Int
+  car          Car           @relation(fields: [carId], references: [id])
+  driverId     Int
+  driver       Driver        @relation(fields: [driverId], references: [id])
+  dailyRate    Int
+  schedule     String        @default("6/1")
+  status       RentalStatus  @default(ACTIVE)
+  startDate    DateTime      @default(now())
+  endDate      DateTime?
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+}
+
+model Transaction {
+  id          Int             @id @default(autoincrement())
+  driverId    Int
+  driver      Driver          @relation(fields: [driverId], references: [id])
+  rentalId    Int?
+  rental      Rental?         @relation(fields: [rentalId], references: [id])
+  type        TransactionType
+  amount      Int
+  description String?
+  createdAt   DateTime        @default(now())
+}
