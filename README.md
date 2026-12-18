@@ -1,75 +1,30 @@
-# Nuxt Minimal Starter
+# TaxiFleet CRM
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+B2B-система и админ-панель для управления таксопарком и арендой автомобилей.
 
-## Setup
+## Стек технологий
+- **Frontend / Backend:** Nuxt 4, Nuxt UI, TypeScript
+- **База данных:** PostgreSQL (Docker) + Prisma 6
 
-Make sure to install dependencies:
+## Быстрый старт
 
-```bash
-# npm
-npm install
+1. Установить зависимости:
+   ```bash
+   npm install
+   ```
 
-# pnpm
-pnpm install
+2. Создать файл `.env` в корне проекта и указать подключение к PostgreSQL:
+   ```env
+   DATABASE_URL="postgresql://admin:secret@localhost:5432/taxi_fleet?schema=public"
+   ```
 
-# yarn
-yarn install
+3. Применить миграции и наполнить базу тестовыми данными:
+   ```bash
+   npx prisma migrate dev
+   npx prisma db seed
+   ```
 
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+4. Запустить сервер разработки:
+   ```bash
+   npm run dev
+   ```
