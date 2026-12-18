@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { user, logout } = useAuth()
+
 const navigation = [
   [
     {
@@ -60,7 +62,7 @@ const navigation = [
 
       <!-- Нижний блок статуса -->
       <div class="p-4 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500">
-        Смена: Диспетчер #1
+        Смена: {{ user?.role || 'Диспетчер #1' }}
       </div>
     </aside>
 
@@ -70,7 +72,19 @@ const navigation = [
         <h1 class="text-lg font-medium text-gray-900 dark:text-white">
           Рабочее место диспетчера
         </h1>
-        <UColorModeButton />
+
+        <div class="flex items-center gap-3">
+          <UColorModeButton />
+          <UButton
+            color="error"
+            variant="soft"
+            icon="i-lucide-log-out"
+            size="sm"
+            @click="logout"
+          >
+            Выйти
+          </UButton>
+        </div>
       </header>
 
       <main class="flex-1 p-8">
